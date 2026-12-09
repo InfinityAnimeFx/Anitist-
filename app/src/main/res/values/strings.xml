@@ -1,0 +1,33 @@
+<resources>
+    <string name="app_name">Anitist</string>
+    <string name="brand_wordmark">ANITIST</string>
+    <string name="brand_tagline">ART HAS NO LIMITS.</string>
+    <string name="brand_subtitle">Anime Creator Collective</string>
+    <string name="action_sign_in_google">Sign in with Google</string>
+    <string name="action_create">Create</string>
+    <string name="action_publish">Publish</string>
+    <string name="action_save_changes">Save Changes</string>
+    <string name="action_follow">Follow</string>
+    <string name="action_following">Following</string>
+    <string name="action_message">Message</string>
+    <string name="action_invite_collab">Invite to Collab</string>
+    <string name="action_join_project">Join Project</string>
+    <string name="action_sign_out">Sign Out</string>
+    <string name="action_delete_account">Delete Account</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_explore">Explore</string>
+    <string name="nav_reels">Reels</string>
+    <string name="nav_collab">Collab</string>
+    <string name="nav_profile">Profile</string>
+    <string name="cd_notifications">Notifications</string>
+    <string name="cd_messages">Direct Messages</string>
+    <string name="cd_create_post">Create new post or reel</string>
+    <string name="cd_back">Navigate back</string>
+    <string name="cd_settings">Settings and safety</string>
+    <string name="cd_more_options">More options</string>
+    <string name="cd_like">Like</string>
+    <string name="cd_comment">Comments</string>
+    <string name="cd_share">Share</string>
+    <string name="cd_bookmark">Save bookmark</string>
+    <string name="cd_send_message">Send message</string>
+</resources>

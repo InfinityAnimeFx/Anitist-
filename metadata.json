@@ -1,0 +1,6 @@
+{
+  "name": "Anitist",
+  "description": "Minimalist Japanese-inspired anime creator social platform for sharing artwork, short reels, discussions, and collaborations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

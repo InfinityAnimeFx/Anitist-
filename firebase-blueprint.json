@@ -1,0 +1,327 @@
+{
+  "entities": {
+    "CreatorProfile": {
+      "title": "CreatorProfile",
+      "description": "Public non-PII anime creator profile displayed across feeds, explore, collab, and profile screens.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID matching the document ID." },
+        "username": { "type": "string", "description": "Unique lowercase creator handle (3-24 chars)." },
+        "displayName": { "type": "string", "description": "Public display name (1-40 chars)." },
+        "creatorRole": {
+          "type": "string",
+          "enum": ["Illustrator", "Manga Artist", "Video Editor", "Traditional Artist", "Animator", "Story Writer", "Anime Fan"]
+        },
+        "bio": { "type": "string", "description": "Creator biography (0-220 chars)." },
+        "avatarData": { "type": "string", "description": "Compact image data URI or bundled drawable reference." },
+        "coverData": { "type": "string", "description": "Compact cover banner data URI or bundled drawable reference." },
+        "followersCount": { "type": "integer" },
+        "followingCount": { "type": "integer" },
+        "postsCount": { "type": "integer" },
+        "totalLikesCount": { "type": "integer" },
+        "visibility": { "type": "string", "enum": ["public"] },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "username", "displayName", "creatorRole", "bio", "avatarData", "coverData", "followersCount", "followingCount", "postsCount", "totalLikesCount", "visibility", "createdAt", "updatedAt"]
+    },
+    "UserSettings": {
+      "title": "UserSettings",
+      "description": "Private owner-only privacy and notification preferences.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "privateAccount": { "type": "boolean" },
+        "allowDirectMessages": { "type": "boolean" },
+        "notificationsEnabled": { "type": "boolean" },
+        "showActivityStatus": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "privateAccount", "allowDirectMessages", "notificationsEnabled", "showActivityStatus", "createdAt", "updatedAt"]
+    },
+    "Bookmark": {
+      "title": "Bookmark",
+      "description": "User-saved artwork or discussion bookmark.",
+      "type": "object",
+      "properties": {
+        "postId": { "type": "string" },
+        "postTitle": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["postId", "postTitle", "createdAt"]
+    },
+    "FollowingEdge": {
+      "title": "FollowingEdge",
+      "description": "Creator followed by the signed-in user.",
+      "type": "object",
+      "properties": {
+        "targetUserId": { "type": "string" },
+        "targetUsername": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["targetUserId", "targetUsername", "createdAt"]
+    },
+    "BlockedUser": {
+      "title": "BlockedUser",
+      "description": "Creator blocked by the signed-in user.",
+      "type": "object",
+      "properties": {
+        "targetUserId": { "type": "string" },
+        "targetUsername": { "type": "string" },
+        "reason": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["targetUserId", "targetUsername", "reason", "createdAt"]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "Social or collaboration notification delivered to a user.",
+      "type": "object",
+      "properties": {
+        "actorId": { "type": "string" },
+        "actorUsername": { "type": "string" },
+        "type": {
+          "type": "string",
+          "enum": ["like", "comment", "reply", "follow", "collab_request", "collab_invite", "collab_accepted", "message"]
+        },
+        "targetId": { "type": "string" },
+        "message": { "type": "string" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorId", "actorUsername", "type", "targetId", "message", "read", "createdAt"]
+    },
+    "Post": {
+      "title": "Post",
+      "description": "Published anime artwork, WIP, or manga discussion post.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "authorUsername": { "type": "string" },
+        "authorDisplayName": { "type": "string" },
+        "authorRole": { "type": "string" },
+        "authorAvatar": { "type": "string" },
+        "postType": { "type": "string", "enum": ["artwork", "discussion", "wip"] },
+        "title": { "type": "string" },
+        "caption": { "type": "string" },
+        "mediaData": { "type": "string" },
+        "category": { "type": "string" },
+        "hashtags": { "type": "array" },
+        "likesCount": { "type": "integer" },
+        "commentsCount": { "type": "integer" },
+        "visibility": { "type": "string", "enum": ["public"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorUsername", "authorDisplayName", "authorRole", "authorAvatar", "postType", "title", "caption", "mediaData", "category", "hashtags", "likesCount", "commentsCount", "visibility", "createdAt", "updatedAt"]
+    },
+    "LikeEdge": {
+      "title": "LikeEdge",
+      "description": "User like record for a post or reel.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "createdAt"]
+    },
+    "Comment": {
+      "title": "Comment",
+      "description": "Comment or nested reply on a post or reel.",
+      "type": "object",
+      "properties": {
+        "parentId": { "type": "string" },
+        "authorId": { "type": "string" },
+        "authorUsername": { "type": "string" },
+        "authorAvatar": { "type": "string" },
+        "parentCommentId": { "type": "string" },
+        "text": { "type": "string" },
+        "visibility": { "type": "string", "enum": ["public"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["parentId", "authorId", "authorUsername", "authorAvatar", "parentCommentId", "text", "visibility", "createdAt"]
+    },
+    "Reel": {
+      "title": "Reel",
+      "description": "Short-form vertical anime reel entry.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "authorUsername": { "type": "string" },
+        "authorDisplayName": { "type": "string" },
+        "authorAvatar": { "type": "string" },
+        "title": { "type": "string" },
+        "caption": { "type": "string" },
+        "videoUri": { "type": "string" },
+        "coverMedia": { "type": "string" },
+        "audioTrack": { "type": "string" },
+        "motionStyle": { "type": "string", "enum": ["video", "ken_burns", "manga_pan", "ink_pulse"] },
+        "hashtags": { "type": "array" },
+        "likesCount": { "type": "integer" },
+        "commentsCount": { "type": "integer" },
+        "visibility": { "type": "string", "enum": ["public"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorUsername", "authorDisplayName", "authorAvatar", "title", "caption", "videoUri", "coverMedia", "audioTrack", "motionStyle", "hashtags", "likesCount", "commentsCount", "visibility", "createdAt", "updatedAt"]
+    },
+    "CollabProject": {
+      "title": "CollabProject",
+      "description": "Creative anime/manga collaboration opportunity.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "authorUsername": { "type": "string" },
+        "authorDisplayName": { "type": "string" },
+        "authorAvatar": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "genreTag": { "type": "string" },
+        "rolesNeeded": { "type": "array" },
+        "memberUids": { "type": "array" },
+        "status": { "type": "string", "enum": ["open", "in_progress", "closed"] },
+        "visibility": { "type": "string", "enum": ["public"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorUsername", "authorDisplayName", "authorAvatar", "title", "description", "genreTag", "rolesNeeded", "memberUids", "status", "visibility", "createdAt", "updatedAt"]
+    },
+    "CollabRequest": {
+      "title": "CollabRequest",
+      "description": "Join request or creator invitation for a collaboration project.",
+      "type": "object",
+      "properties": {
+        "collabId": { "type": "string" },
+        "collabTitle": { "type": "string" },
+        "requestType": { "type": "string", "enum": ["join_request", "invitation"] },
+        "senderId": { "type": "string" },
+        "senderUsername": { "type": "string" },
+        "recipientId": { "type": "string" },
+        "recipientUsername": { "type": "string" },
+        "role": { "type": "string" },
+        "message": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "accepted", "declined"] },
+        "participantUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["collabId", "collabTitle", "requestType", "senderId", "senderUsername", "recipientId", "recipientUsername", "role", "message", "status", "participantUids", "createdAt", "updatedAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "Two-participant direct message conversation.",
+      "type": "object",
+      "properties": {
+        "participantUids": { "type": "array" },
+        "userAId": { "type": "string" },
+        "userAUsername": { "type": "string" },
+        "userBId": { "type": "string" },
+        "userBUsername": { "type": "string" },
+        "lastMessage": { "type": "string" },
+        "lastSenderId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["participantUids", "userAId", "userAUsername", "userBId", "userBUsername", "lastMessage", "lastSenderId", "createdAt", "updatedAt"]
+    },
+    "DirectMessage": {
+      "title": "DirectMessage",
+      "description": "Individual direct message inside a conversation.",
+      "type": "object",
+      "properties": {
+        "conversationId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "senderUsername": { "type": "string" },
+        "participantUids": { "type": "array" },
+        "text": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["conversationId", "senderId", "senderUsername", "participantUids", "text", "createdAt"]
+    },
+    "ModerationReport": {
+      "title": "ModerationReport",
+      "description": "User-submitted safety or content moderation report.",
+      "type": "object",
+      "properties": {
+        "reporterId": { "type": "string" },
+        "targetType": { "type": "string", "enum": ["post", "reel", "comment", "user", "collab"] },
+        "targetId": { "type": "string" },
+        "reason": { "type": "string" },
+        "details": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterId", "targetType", "targetId", "reason", "details", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/creatorProfiles/{userId}": {
+      "schema": { "$ref": "#/entities/CreatorProfile" },
+      "description": "Public non-PII creator profiles."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserSettings" },
+      "description": "Owner-only privacy and notification settings."
+    },
+    "/users/{userId}/bookmarks/{postId}": {
+      "schema": { "$ref": "#/entities/Bookmark" },
+      "description": "Owner-only bookmarked posts."
+    },
+    "/users/{userId}/following/{targetUserId}": {
+      "schema": { "$ref": "#/entities/FollowingEdge" },
+      "description": "Owner-only followed creator graph."
+    },
+    "/users/{userId}/blocked/{targetUserId}": {
+      "schema": { "$ref": "#/entities/BlockedUser" },
+      "description": "Owner-only blocked users list."
+    },
+    "/users/{userId}/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/NotificationItem" },
+      "description": "User notification inbox."
+    },
+    "/posts/{postId}": {
+      "schema": { "$ref": "#/entities/Post" },
+      "description": "Public anime artwork, WIP, and manga discussion posts."
+    },
+    "/posts/{postId}/likes/{userId}": {
+      "schema": { "$ref": "#/entities/LikeEdge" },
+      "description": "Per-user like edge for a post."
+    },
+    "/posts/{postId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/Comment" },
+      "description": "Comments and nested replies on a post."
+    },
+    "/reels/{reelId}": {
+      "schema": { "$ref": "#/entities/Reel" },
+      "description": "Short-form vertical anime reels."
+    },
+    "/reels/{reelId}/likes/{userId}": {
+      "schema": { "$ref": "#/entities/LikeEdge" },
+      "description": "Per-user like edge for a reel."
+    },
+    "/reels/{reelId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/Comment" },
+      "description": "Comments and nested replies on a reel."
+    },
+    "/collabs/{collabId}": {
+      "schema": { "$ref": "#/entities/CollabProject" },
+      "description": "Open and active anime creator collaboration opportunities."
+    },
+    "/collabRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/CollabRequest" },
+      "description": "Join requests and invitations between creators."
+    },
+    "/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "Two-participant direct message threads."
+    },
+    "/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/DirectMessage" },
+      "description": "Messages inside a direct message thread."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/ModerationReport" },
+      "description": "Immutable content moderation and abuse reports."
+    }
+  }
+}
